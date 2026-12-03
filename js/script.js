@@ -77,4 +77,42 @@
     var play = video.play();
     if (play && typeof play.catch === "function") play.catch(function () {});
   });
+
+  // Footer copy buttons
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var value = btn.getAttribute("data-copy") || "";
+      var status = document.getElementById("footer-copy-status");
+      function done(ok) {
+        if (!status) return;
+        status.textContent = ok ? "Copied" : "Copy failed";
+        window.setTimeout(function () {
+          status.textContent = "";
+        }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(function () { done(true); }).catch(function () { done(false); });
+      } else {
+        done(false);
+      }
+    });
+  });
+
+  // Case-study long screenshot hover scroll
+  document.querySelectorAll(".js-hover-scroll").forEach(function (viewport) {
+    var img = viewport.querySelector(".js-hover-scroll__img, img");
+    if (!img) return;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    function maxScroll() {
+      return Math.max(0, img.scrollHeight - viewport.clientHeight);
+    }
+
+    viewport.addEventListener("mousemove", function (e) {
+      var rect = viewport.getBoundingClientRect();
+      var ratio = (e.clientY - rect.top) / Math.max(1, rect.height);
+      viewport.scrollTop = maxScroll() * Math.min(1, Math.max(0, ratio));
+    });
+  });
 })();

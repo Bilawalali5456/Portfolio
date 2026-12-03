@@ -41,23 +41,57 @@
     initActiveNav(lenis);
     initProfileRotate();
     initBgVideo();
+
+    // Work/case pages: refresh after layout + media so reveals aren't stuck invisible
+    requestAnimationFrame(function () {
+      ScrollTrigger.refresh();
+    });
+    window.addEventListener("load", function () {
+      ScrollTrigger.refresh();
+    });
+
+    // Safety: never leave content permanently invisible
+    window.setTimeout(function () {
+      document.querySelectorAll("[data-reveal]").forEach(function (el) {
+        if (parseFloat(window.getComputedStyle(el).opacity) < 0.05) {
+          gsap.to(el, { opacity: 1, y: 0, duration: 0.35, overwrite: true });
+        }
+      });
+    }, 1800);
   });
 
   function initReveals() {
-    if (prefersReduced) return;
-    gsap.utils.toArray("[data-reveal]").forEach(function (el, i) {
-      gsap.from(el, {
-        y: 36,
-        opacity: 0,
-        duration: 0.75,
-        delay: Math.min(i * 0.02, 0.12),
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 88%",
-          once: true,
-        },
+    var nodes = gsap.utils.toArray("[data-reveal]");
+    if (!nodes.length) return;
+
+    if (prefersReduced) {
+      nodes.forEach(function (el) {
+        gsap.set(el, { clearProps: "opacity,transform" });
       });
+      return;
+    }
+
+    nodes.forEach(function (el, i) {
+      var delayAttr = parseFloat(el.getAttribute("data-reveal-delay") || "");
+      var delay = !isNaN(delayAttr) ? delayAttr : Math.min(i * 0.02, 0.12);
+      gsap.fromTo(
+        el,
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          delay: delay,
+          ease: "power3.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: el,
+            start: "top 92%",
+            once: true,
+            toggleActions: "play none none none",
+          },
+        }
+      );
     });
   }
 
