@@ -886,9 +886,27 @@ body.nav-open {
   font-weight: 600;
   letter-spacing: -0.03em;
   color: var(--text-72);
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  box-shadow: none;
+  user-select: none;
 }
 .service-item summary::-webkit-details-marker,
 .faq summary::-webkit-details-marker { display: none; }
+.service-item summary:hover,
+.service-item summary:active,
+.service-item summary:focus,
+.service-item summary:focus-visible,
+.faq summary:hover,
+.faq summary:active,
+.faq summary:focus,
+.faq summary:focus-visible {
+  color: var(--text-72);
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}
 
 .service-item__ico {
   width: 28px;
@@ -930,7 +948,8 @@ body.nav-open {
 }
 .faq[open] summary,
 .service-item[open] summary {
-  color: var(--text);
+  color: var(--text-72); /* no click/open color flash */
+  background: transparent;
 }
 .service-item__tags {
   display: flex;
