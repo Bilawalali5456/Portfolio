@@ -19,8 +19,11 @@
     gsap.registerPlugin(ScrollTrigger);
     document.documentElement.classList.add("js-motion");
 
+    var isCoarse = window.matchMedia("(max-width: 809px), (hover: none) and (pointer: coarse)").matches;
+
+    // Native touch scroll on phones — smoother than Lenis on mobile
     var lenis = null;
-    if (!prefersReduced && typeof Lenis !== "undefined") {
+    if (!prefersReduced && !isCoarse && typeof Lenis !== "undefined") {
       lenis = new Lenis({
         duration: 1.1,
         smoothWheel: true,
@@ -49,12 +52,20 @@
     window.addEventListener("load", function () {
       ScrollTrigger.refresh();
     });
+    window.addEventListener("orientationchange", function () {
+      window.setTimeout(function () { ScrollTrigger.refresh(); }, 250);
+    });
 
-    // Safety: never leave content permanently invisible
+    // Safety: never leave content permanently invisible / counters stuck at 0
     window.setTimeout(function () {
       document.querySelectorAll("[data-reveal]").forEach(function (el) {
         if (parseFloat(window.getComputedStyle(el).opacity) < 0.05) {
           gsap.to(el, { opacity: 1, y: 0, duration: 0.35, overwrite: true });
+        }
+      });
+      document.querySelectorAll(".js-count").forEach(function (el) {
+        if (el.textContent.trim() === "0") {
+          el.textContent = String(parseFloat(el.getAttribute("data-to") || "0") || 0);
         }
       });
     }, 1800);
@@ -109,11 +120,16 @@
         ease: "power2.out",
         scrollTrigger: {
           trigger: el,
-          start: "top 90%",
+          start: "top 95%",
           once: true,
+          // Mobile: fire even if already in view after layout settle
+          invalidateOnRefresh: true,
         },
         onUpdate: function () {
           el.textContent = String(Math.round(obj.val));
+        },
+        onComplete: function () {
+          el.textContent = String(target);
         },
       });
     });

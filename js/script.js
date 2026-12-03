@@ -34,7 +34,10 @@
 
   function setNavOpen(open) {
     document.body.classList.toggle("nav-open", open);
-    if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    }
     if (scrim) scrim.hidden = !open;
   }
 
@@ -49,6 +52,13 @@
     });
   }
 
+  // Close drawer when any side-nav link is tapped
+  document.querySelectorAll("#side-nav a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      setNavOpen(false);
+    });
+  });
+
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") setNavOpen(false);
   });
@@ -57,12 +67,22 @@
   var legacyToggle = document.getElementById("nav-toggle");
   var legacyMenu = document.getElementById("nav-menu");
   var legacyHeader = document.getElementById("site-header");
+  function setLegacyOpen(open) {
+    if (!legacyToggle || !legacyMenu) return;
+    legacyToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    legacyToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    legacyMenu.classList.toggle("is-open", open);
+    if (legacyHeader) legacyHeader.classList.toggle("is-open", open);
+    document.body.classList.toggle("legacy-nav-open", open);
+  }
   if (legacyToggle && legacyMenu) {
     legacyToggle.addEventListener("click", function () {
-      var open = legacyToggle.getAttribute("aria-expanded") !== "true";
-      legacyToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      legacyMenu.classList.toggle("is-open", open);
-      if (legacyHeader) legacyHeader.classList.toggle("is-open", open);
+      setLegacyOpen(legacyToggle.getAttribute("aria-expanded") !== "true");
+    });
+    legacyMenu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setLegacyOpen(false);
+      });
     });
   }
 
