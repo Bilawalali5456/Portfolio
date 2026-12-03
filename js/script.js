@@ -118,18 +118,23 @@
     });
   });
 
-  // Case-study long screenshot hover scroll
+  // Case-study long screenshot hover scroll (desktop only — mobile stays static)
+  var hoverScrollMobile = window.matchMedia("(max-width: 809px), (hover: none) and (pointer: coarse)");
   document.querySelectorAll(".js-hover-scroll").forEach(function (viewport) {
     var img = viewport.querySelector(".js-hover-scroll__img, img");
     if (!img) return;
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
+    if (reduced || hoverScrollMobile.matches) {
+      viewport.scrollTop = 0;
+      return;
+    }
 
     function maxScroll() {
       return Math.max(0, img.scrollHeight - viewport.clientHeight);
     }
 
     viewport.addEventListener("mousemove", function (e) {
+      if (hoverScrollMobile.matches) return;
       var rect = viewport.getBoundingClientRect();
       var ratio = (e.clientY - rect.top) / Math.max(1, rect.height);
       viewport.scrollTop = maxScroll() * Math.min(1, Math.max(0, ratio));
