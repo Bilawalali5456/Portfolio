@@ -1164,18 +1164,20 @@ body:not(.shell) {
 body:not(.shell) > main,
 body:not(.shell) .work-index,
 body:not(.shell) .case-study,
-body:not(.shell) .site-footer,
-body:not(.shell) .page-top,
-body:not(.shell) .hero__nav-pill,
-body:not(.shell) .site-header {
+body:not(.shell) .site-footer {
   position: relative;
   z-index: 2;
 }
 
+/* Keep chrome above page content so logo/nav stay clickable */
 body:not(.shell) .page-top,
 body:not(.shell) .hero__nav-pill,
 body:not(.shell) .site-header {
   position: fixed;
+  z-index: 70;
+}
+body:not(.shell) .site-header {
+  z-index: 80;
 }
 
 .site-header {
@@ -1221,25 +1223,42 @@ body:not(.shell) .site-header {
   display: none;
 }
 @media (min-width: 810px) {
+  /* Same width + side padding as .work-index / .case-study so logo lines up with content */
   .page-top {
     position: fixed;
-    top: 0; left: 0; right: 0;
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 70;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    padding: 28px 48px 0;
+    width: min(100%, 1100px);
+    margin-inline: auto;
+    padding: 28px 20px 0;
+    box-sizing: border-box;
     pointer-events: none;
   }
   .page-top a {
+    position: relative;
+    z-index: 1;
     pointer-events: auto;
+    cursor: pointer;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.04em;
     color: var(--text);
     text-shadow: 0 1px 12px rgba(0,0,0,0.55);
   }
+  .page-top .hero__brand:hover,
+  .page-top .hero__brand:focus-visible {
+    color: var(--accent);
+  }
   .page-top .hero__email { color: var(--text-72); }
+  .page-top .hero__email:hover,
+  .page-top .hero__email:focus-visible {
+    color: var(--text);
+  }
 }
 
 .hero__nav-pill {
@@ -1296,6 +1315,7 @@ body:not(.shell) .site-header {
   padding: 96px 20px 120px;
   max-width: 1100px;
   margin: 0 auto;
+  box-sizing: border-box;
 }
 
 .js-motion [data-reveal] {
