@@ -37,6 +37,7 @@
     initCounters();
     initTechBars();
     initTimeline();
+    initWorkStack();
     initActiveNav(lenis);
     initProfileRotate();
   });
@@ -159,6 +160,51 @@
           target.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       });
+    });
+  }
+
+  function initWorkStack() {
+    var cards = gsap.utils.toArray("[data-work-card]");
+    if (!cards.length) return;
+
+    if (prefersReduced || window.matchMedia("(max-width: 809px)").matches) {
+      cards.forEach(function (card) {
+        card.classList.add("is-inview");
+      });
+      return;
+    }
+
+    cards.forEach(function (card, index) {
+      gsap.fromTo(
+        card,
+        { opacity: 0.35, y: 72, scale: 0.96 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%",
+            end: "top 35%",
+            scrub: true,
+          },
+        }
+      );
+
+      if (index < cards.length - 1) {
+        gsap.to(card, {
+          opacity: 0.45,
+          scale: 0.94,
+          ease: "none",
+          scrollTrigger: {
+            trigger: cards[index + 1],
+            start: "top 80%",
+            end: "top 35%",
+            scrub: true,
+          },
+        });
+      }
     });
   }
 

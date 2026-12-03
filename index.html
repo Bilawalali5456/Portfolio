@@ -43,6 +43,10 @@
       <span class="bg-smoke__blob bg-smoke__blob--2"></span>
       <span class="bg-smoke__blob bg-smoke__blob--3"></span>
       <span class="bg-smoke__blob bg-smoke__blob--4"></span>
+      <span class="bg-smoke__blob bg-smoke__blob--5"></span>
+      <span class="bg-smoke__orb bg-smoke__orb--1"></span>
+      <span class="bg-smoke__orb bg-smoke__orb--2"></span>
+      <span class="bg-smoke__orb bg-smoke__orb--3"></span>
     </div>
     <div class="bg-noise"></div>
   </div>
@@ -78,7 +82,7 @@
   <aside class="profile" aria-label="Profile">
     <div class="profile__wrap">
       <div class="profile__media">
-        <img class="profile__img" src="assets/images/hero-portrait.webp" alt="Bilawal Ali" width="468" height="856" fetchpriority="high">
+        <img class="profile__img" src="assets/images/hero-portrait-clear.webp" alt="Bilawal Ali" width="1200" height="1800" fetchpriority="high" decoding="async">
         <p class="profile__avail"><span class="profile__dot" aria-hidden="true"></span><span>Available for Work</span></p>
       </div>
 
@@ -128,18 +132,20 @@
         </h1>
 
         <div class="intro-art" aria-hidden="true">
-          <svg class="intro-scribble" viewBox="0 0 772 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <div class="intro-art__glow"></div>
+          <svg class="intro-scribble" viewBox="0 0 772 320" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
             <defs>
               <linearGradient id="scribbleGrad" x1="12" y1="107" x2="752" y2="66" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#1a1a1a"/>
-                <stop offset="0.46" stop-color="#00de51"/>
-                <stop offset="1" stop-color="#1a1a1a"/>
+                <stop offset="0" stop-color="#0a0a0a"/>
+                <stop offset="0.42" stop-color="#00de51"/>
+                <stop offset="0.58" stop-color="#5dff9a"/>
+                <stop offset="1" stop-color="#0a0a0a"/>
               </linearGradient>
             </defs>
-            <path d="M12 104.315C34.6667 116.269 92.8 137.913 144 128.853C208 117.528 317 33.5324 356 27.8698C395 22.2072 502 20 530 79.1463C557.711 137.682 582 217 477 281.743C423.902 314.483 308 281.433 365 188C422 94.5672 544 65.6205 597 81.6645C650 97.7085 732 88.2708 752 64.6767" stroke="url(#scribbleGrad)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="intro-scribble__path" d="M12 104.315C34.6667 116.269 92.8 137.913 144 128.853C208 117.528 317 33.5324 356 27.8698C395 22.2072 502 20 530 79.1463C557.711 137.682 582 217 477 281.743C423.902 314.483 308 281.433 365 188C422 94.5672 544 65.6205 597 81.6645C650 97.7085 732 88.2708 752 64.6767" stroke="url(#scribbleGrad)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
 
-          <div class="spin-badge">
+          <div class="spin-badge spin-badge--hero">
             <div class="spin-badge__ring">
               <svg class="spin-badge__text" viewBox="0 0 200 200" width="200" height="200">
                 <defs>
@@ -217,8 +223,8 @@
       <!-- WORK -->
       <section class="section" id="work">
         <p class="sect-tag" data-reveal>Work Highlights</p>
-        <div class="work-stack">
-          <article class="work-card" data-reveal>
+        <div class="work-stack" id="work-stack">
+          <article class="work-card" data-work-card style="--i:0">
             <a class="work-card__media" href="/work/kynetix">
               <img src="assets/projects/kynetix-cover.webp" alt="Kynetix website by Bilawal Ali" width="1600" height="1200" loading="lazy">
             </a>
@@ -236,7 +242,7 @@
             </div>
           </article>
 
-          <article class="work-card" data-reveal>
+          <article class="work-card" data-work-card style="--i:1">
             <a class="work-card__media" href="/work/adforce-hrms">
               <img src="assets/projects/adforce-hrms-cover.webp" alt="Adforce HRMS by Bilawal Ali" width="1600" height="1200" loading="lazy">
             </a>
@@ -254,7 +260,7 @@
             </div>
           </article>
 
-          <article class="work-card" data-reveal>
+          <article class="work-card" data-work-card style="--i:2">
             <a class="work-card__media" href="/work/vyva-nutrition">
               <img src="assets/projects/vyva-nutrition-cover.webp" alt="Vyva Nutrition by Bilawal Ali" width="1600" height="1200" loading="lazy">
             </a>
@@ -272,7 +278,7 @@
             </div>
           </article>
 
-          <article class="work-card" data-reveal>
+          <article class="work-card" data-work-card style="--i:3">
             <a class="work-card__media" href="/work/adforce-builders">
               <img src="assets/projects/adforce-builders-cover.webp" alt="Adforce Builders by Bilawal Ali" width="1600" height="1200" loading="lazy">
             </a>
@@ -412,9 +418,35 @@
         </div>
       </section>
 
-      <footer class="site-foot" data-reveal>
-        <p class="site-foot__quote">“Design is not just what it looks like and feels like. Design is how it works.”</p>
-        <p class="site-foot__attr">— Steve Jobs</p>
+      <section class="section section-brand" id="brand" data-reveal>
+        <p class="section-brand__quote">“Design is not just what it looks like and feels like. Design is how it works.” <span>— Steve Jobs</span></p>
+        <div class="section-brand__stage">
+          <div class="section-brand__names">
+            <p class="section-brand__name">Bilawal</p>
+            <p class="section-brand__outline" aria-hidden="true">Portfolio</p>
+          </div>
+          <div class="spin-badge spin-badge--brand" aria-hidden="true">
+            <div class="spin-badge__ring">
+              <svg class="spin-badge__text" viewBox="0 0 200 200" width="200" height="200">
+                <defs>
+                  <path id="spinCircleBrand" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/>
+                </defs>
+                <text>
+                  <textPath href="#spinCircleBrand" xlink:href="#spinCircleBrand" startOffset="0%">
+                    BUILDING FAST SITES · SINCE 2022 · REACT · WORDPRESS · SHOPIFY ·
+                  </textPath>
+                </text>
+              </svg>
+            </div>
+            <div class="spin-badge__core">
+              <span class="spin-badge__mark">BA</span>
+            </div>
+          </div>
+        </div>
+        <p class="section-brand__copy">All rights reserved © 2026 Bilawal Ali Portfolio</p>
+      </section>
+
+      <footer class="site-foot">
         <div class="site-foot__bar">
           <p>© 2026 Bilawal Ali</p>
           <a href="#home">Back to top ↑</a>
