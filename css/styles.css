@@ -528,9 +528,9 @@ p, h1, h2, h3 { margin: 0; }
   position: relative;
   z-index: 10;
   margin-left: calc(var(--profile-w) + 48px);
-  margin-right: calc(var(--nav-w) + 8px);
+  margin-right: calc(var(--nav-w) + 24px);
   padding: 28px 28px 80px 24px;
-  max-width: 920px;
+  max-width: none; /* fill shell between profile + side nav (no empty right void) */
 }
 
 .local-time {
@@ -600,12 +600,12 @@ p, h1, h2, h3 { margin: 0; }
 .intro-author__role { font-size: 13px; color: var(--text-56); }
 
 .intro-title {
-  font-size: clamp(30px, 4.6vw, 52px);
+  font-size: clamp(34px, 5vw, 60px);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.12;
-  margin-bottom: 22px;
-  max-width: 18ch;
+  margin-bottom: 18px;
+  max-width: 16ch; /* two clean lines like Isak */
 }
 
 .intro-title__hl {
@@ -625,10 +625,10 @@ p, h1, h2, h3 { margin: 0; }
 /* Scribble + rotating badge — full content width like reference */
 .intro-art {
   position: relative;
-  width: 100%;
+  width: min(100%, 820px);
   max-width: 100%;
-  height: clamp(220px, 30vw, 320px);
-  margin: 4px 0 32px;
+  height: clamp(200px, 26vw, 300px);
+  margin: 2px 0 28px;
   display: grid;
   place-items: center;
 }
