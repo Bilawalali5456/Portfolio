@@ -1385,18 +1385,78 @@ body:not(.shell) .site-header {
 .btn--primary { background: var(--accent); color: var(--accent-ink); }
 .btn--secondary { border: 1px solid var(--line); color: var(--text-72); }
 
-.case-study__media, .case-study__section, .case-study__fullpage, .case-study__next {
+.case-study__media, .case-study__fullpage, .case-study__next {
   margin-top: 40px;
 }
+.case-study__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.case-study__section {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+  gap: 20px 40px;
+  align-items: start;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  margin-top: 0;
+}
+.case-study__section:first-child { border-top: 0; padding-top: 8px; }
 .case-study__heading {
-  font-size: 28px;
+  font-size: clamp(20px, 2.4vw, 28px);
   letter-spacing: -0.03em;
-  margin: 0 0 16px;
+  margin: 0;
+  line-height: 1.2;
+  color: var(--text);
 }
 .case-study__body p, .case-study__section p {
   color: var(--text-56);
   max-width: 62ch;
-  margin: 0 0 12px;
+  margin: 0;
+}
+.case-study__list {
+  margin: 0;
+  padding-left: 1.15em;
+  color: var(--text-56);
+}
+.case-study__list li { margin: 0 0 8px; }
+.case-study__list li:last-child { margin-bottom: 0; }
+
+.case-study__tags,
+.case-study__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.case-study__tags li,
+.case-study__stack li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.case-study__tag,
+.case-study__stack li {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--text-72);
+  background: rgba(18, 20, 27, 0.55);
+  white-space: nowrap;
+}
+
+@media (max-width: 809px) {
+  .case-study__section {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 22px 0;
+  }
 }
 .browser-frame, .phone-frame {
   border: 1px solid var(--line);
@@ -1560,25 +1620,4 @@ body:not(.shell) .site-header {
   font-size: clamp(24px, 4vw, 36px);
   font-weight: 700;
   letter-spacing: -0.03em;
-}
-.case-study__list {
-  margin: 0;
-  padding-left: 1.15em;
-  color: var(--text-56);
-}
-.case-study__list li { margin: 0 0 8px; }
-.case-study__stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.case-study__stack li {
-  padding: 8px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  font-size: 12px;
-  color: var(--text-72);
 }
