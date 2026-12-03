@@ -118,26 +118,115 @@
     });
   });
 
-  // Case-study long screenshot hover scroll (desktop only — mobile stays static)
-  var hoverScrollMobile = window.matchMedia("(max-width: 809px), (hover: none) and (pointer: coarse)");
+  // Case-study long screenshots: auto-scroll (desktop + mobile), hover scrub on desktop
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   document.querySelectorAll(".js-hover-scroll").forEach(function (viewport) {
     var img = viewport.querySelector(".js-hover-scroll__img, img");
     if (!img) return;
-    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || hoverScrollMobile.matches) {
-      viewport.scrollTop = 0;
-      return;
-    }
 
     function maxScroll() {
       return Math.max(0, img.scrollHeight - viewport.clientHeight);
     }
 
-    viewport.addEventListener("mousemove", function (e) {
-      if (hoverScrollMobile.matches) return;
-      var rect = viewport.getBoundingClientRect();
-      var ratio = (e.clientY - rect.top) / Math.max(1, rect.height);
-      viewport.scrollTop = maxScroll() * Math.min(1, Math.max(0, ratio));
-    });
+    if (reducedMotion) {
+      viewport.scrollTop = 0;
+      return;
+    }
+
+    var dir = 1;
+    var paused = false;
+    var inView = false;
+    var speed = 0.45;
+
+    function tick() {
+      if (inView && !paused) {
+        var max = maxScroll();
+        if (max > 0) {
+          viewport.scrollTop += speed * dir;
+          if (viewport.scrollTop >= max - 0.5) dir = -1;
+          if (viewport.scrollTop <= 0) dir = 1;
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(
+        function (entries) {
+          inView = entries.some(function (entry) { return entry.isIntersecting; });
+        },
+        { threshold: 0.15 }
+      );
+      io.observe(viewport);
+    } else {
+      inView = true;
+    }
+
+    // Desktop: pause auto + scrub with mouse; don't steal mobile page scroll
+    if (canHover) {
+      viewport.addEventListener("mouseenter", function () { paused = true; });
+      viewport.addEventListener("mouseleave", function () { paused = false; });
+      viewport.addEventListener("mousemove", function (e) {
+        var rect = viewport.getBoundingClientRect();
+        var ratio = (e.clientY - rect.top) / Math.max(1, rect.height);
+        viewport.scrollTop = maxScroll() * Math.min(1, Math.max(0, ratio));
+      });
+    }
   });
+
+  // Smooth FAQ + services accordion (desktop + phone)
+  function enhanceAccordion(root) {
+    var summary = root.querySelector("summary");
+    if (!summary || root.dataset.accordionReady === "1") return;
+    root.dataset.accordionReady = "1";
+
+    var body = document.createElement("div");
+    body.className = "accordion__body";
+    var inner = document.createElement("div");
+    inner.className = "accordion__inner";
+    while (summary.nextSibling) inner.appendChild(summary.nextSibling);
+    body.appendChild(inner);
+    root.appendChild(body);
+
+    if (root.open) {
+      body.style.height = "auto";
+    } else {
+      body.style.height = "0px";
+    }
+
+    summary.addEventListener("click", function (e) {
+      e.preventDefault();
+      var open = root.hasAttribute("open");
+
+      if (open) {
+        body.style.height = inner.scrollHeight + "px";
+        // force reflow
+        body.offsetHeight;
+        body.style.height = "0px";
+        root.classList.add("is-closing");
+        var onEnd = function (ev) {
+          if (ev.propertyName !== "height") return;
+          body.removeEventListener("transitionend", onEnd);
+          root.removeAttribute("open");
+          root.classList.remove("is-closing");
+        };
+        body.addEventListener("transitionend", onEnd);
+      } else {
+        root.setAttribute("open", "");
+        body.style.height = "0px";
+        body.offsetHeight;
+        body.style.height = inner.scrollHeight + "px";
+        var onOpenEnd = function (ev) {
+          if (ev.propertyName !== "height") return;
+          body.removeEventListener("transitionend", onOpenEnd);
+          body.style.height = "auto";
+        };
+        body.addEventListener("transitionend", onOpenEnd);
+      }
+    });
+  }
+
+  document.querySelectorAll(".faq, .service-item").forEach(enhanceAccordion);
 })();

@@ -911,10 +911,26 @@ body.nav-open {
 .service-item[open] .service-item__ico::after { opacity: 0; }
 
 .service-item__panel,
-.faq p {
+.faq p,
+.accordion__inner > p,
+.accordion__inner .service-item__panel {
   padding: 0 0 22px;
   color: var(--text-56);
   max-width: 60ch;
+}
+
+/* Smooth accordion open/close (FAQ + services) */
+.accordion__body {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.accordion__inner {
+  overflow: hidden;
+}
+.faq[open] summary,
+.service-item[open] summary {
+  color: var(--text);
 }
 .service-item__tags {
   display: flex;
@@ -1598,7 +1614,7 @@ body:not(.shell) .site-header {
 .browser-frame__bar > span:nth-child(3) { background: #28c840; }
 .browser-frame__viewport, .phone-frame__viewport {
   max-height: 70vh;
-  overflow: hidden; /* desktop hover-scroll drives scrollTop; no nested page scroll */
+  overflow: hidden; /* JS auto-scrolls; no nested finger scroll */
   scrollbar-width: none;
 }
 .js-hover-scroll {
@@ -1607,6 +1623,7 @@ body:not(.shell) .site-header {
 .browser-frame__viewport img, .phone-frame__viewport img {
   width: 100%; height: auto;
   display: block;
+  pointer-events: none;
 }
 .case-study__frames {
   display: grid;
@@ -1617,7 +1634,7 @@ body:not(.shell) .site-header {
 @media (max-width: 809px) {
   .case-study__frames { grid-template-columns: 1fr; gap: 16px; }
 
-  /* Mobile: static preview only — no nested scroll tied to page scroll */
+  /* Mobile: auto-scroll preview — page scroll stays independent */
   .browser-frame__viewport,
   .phone-frame__viewport,
   .js-hover-scroll {
