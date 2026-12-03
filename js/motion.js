@@ -40,6 +40,7 @@
     initWorkStack();
     initActiveNav(lenis);
     initProfileRotate();
+    initBgVideo();
   });
 
   function initReveals() {
@@ -233,5 +234,23 @@
         }
       );
     }, 2600);
+  }
+
+  function initBgVideo() {
+    var video = document.querySelector(".js-bg-video");
+    if (!video) return;
+    if (prefersReduced || (navigator.connection && navigator.connection.saveData)) {
+      video.removeAttribute("autoplay");
+      try { video.pause(); } catch (e) {}
+      video.style.display = "none";
+      var fallback = document.querySelector(".body-background .bg-item");
+      if (fallback) fallback.style.display = "block";
+      return;
+    }
+    video.muted = true;
+    var play = video.play();
+    if (play && typeof play.catch === "function") {
+      play.catch(function () {});
+    }
   }
 })();

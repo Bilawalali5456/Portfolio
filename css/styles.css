@@ -3,14 +3,16 @@
    ============================================================ */
 
 :root {
-  --bg: #050505;
-  --surface: #121214;
-  --surface-2: #1a1a1d;
-  --text: rgba(255, 255, 255, 0.94);
-  --text-72: rgba(255, 255, 255, 0.72);
-  --text-56: rgba(255, 255, 255, 0.56);
-  --text-40: rgba(255, 255, 255, 0.4);
-  --line: rgba(255, 255, 255, 0.1);
+  /* Midnight Fade */
+  --bg: #08090D;
+  --bg-2: #12141B;
+  --surface: #12141B;
+  --surface-2: #242733;
+  --text: #D9DCE3;
+  --text-72: rgba(217, 220, 227, 0.78);
+  --text-56: #777B88;
+  --text-40: rgba(119, 123, 136, 0.72);
+  --line: rgba(217, 220, 227, 0.1);
   --accent: #00de51;
   --accent-ink: #04140a;
   --green: #00de51;
@@ -59,145 +61,77 @@ p, h1, h2, h3 { margin: 0; }
 }
 .skip-link:focus { left: 12px; top: 12px; }
 
-/* ---------- Background smoke (site-wide) ---------- */
+/* ---------- Midnight Fade cinematic cloud video ---------- */
 .body-background {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: #030303;
-}
-
-.bg-smoke {
-  position: absolute;
-  inset: -40%;
-  filter: blur(60px);
+  background: var(--bg);
   opacity: 1;
 }
 
-.bg-smoke__blob {
-  position: absolute;
-  border-radius: 50%;
-  will-change: transform;
-}
-
-.bg-smoke__blob--1 {
-  width: 62vw;
-  height: 62vw;
-  left: -10%;
-  top: 4%;
-  background: radial-gradient(circle, rgba(130, 130, 140, 0.72) 0%, transparent 68%);
-  animation: smoke-a 18s ease-in-out infinite alternate;
-}
-
-.bg-smoke__blob--2 {
-  width: 56vw;
-  height: 56vw;
-  right: -14%;
-  top: -4%;
-  background: radial-gradient(circle, rgba(88, 110, 94, 0.62) 0%, transparent 70%);
-  animation: smoke-b 22s ease-in-out infinite alternate;
-}
-
-.bg-smoke__blob--3 {
-  width: 68vw;
-  height: 48vw;
-  left: 18%;
-  bottom: -16%;
-  background: radial-gradient(circle, rgba(95, 95, 105, 0.7) 0%, transparent 72%);
-  animation: smoke-c 16s ease-in-out infinite alternate;
-}
-
-.bg-smoke__blob--4 {
-  width: 44vw;
-  height: 44vw;
-  left: 38%;
-  top: 22%;
-  background: radial-gradient(circle, rgba(0, 222, 81, 0.22) 0%, transparent 70%);
-  animation: smoke-d 14s ease-in-out infinite alternate;
-}
-
-.bg-smoke__blob--5 {
-  width: 48vw;
-  height: 48vw;
-  right: 8%;
-  bottom: 10%;
-  background: radial-gradient(circle, rgba(110, 110, 120, 0.55) 0%, transparent 68%);
-  animation: smoke-e 20s ease-in-out infinite alternate;
-}
-
-.bg-smoke__orb {
-  position: absolute;
-  width: 20vw;
-  height: 20vw;
-  border-radius: 42% 58% 60% 40% / 45% 42% 58% 55%;
-  background: radial-gradient(circle at 35% 35%, rgba(180, 180, 190, 0.32), transparent 70%);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  will-change: transform;
-}
-
-.bg-smoke__orb--1 {
-  left: 55%;
-  top: 18%;
-  animation: orb-a 24s ease-in-out infinite alternate;
-}
-.bg-smoke__orb--2 {
-  left: 18%;
-  top: 55%;
-  width: 14vw;
-  height: 14vw;
-  animation: orb-b 19s ease-in-out infinite alternate;
-}
-.bg-smoke__orb--3 {
-  right: 12%;
-  bottom: 22%;
-  width: 22vw;
-  height: 22vw;
-  background: radial-gradient(circle at 40% 40%, rgba(0, 222, 81, 0.1), transparent 72%);
-  animation: orb-c 26s ease-in-out infinite alternate;
-}
-
-.bg-noise {
+.body-background .bg-item {
+  display: none;
   position: absolute;
   inset: 0;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  mix-blend-mode: overlay;
+  opacity: 0.72;
 }
 
-@keyframes smoke-a {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(10%, 8%, 0) scale(1.14); }
+.body-background .bg-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-@keyframes smoke-b {
-  from { transform: translate3d(0, 0, 0) scale(1.06); }
-  to { transform: translate3d(-12%, 10%, 0) scale(1); }
+
+.body-background .bg-video {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
-@keyframes smoke-c {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(-8%, -12%, 0) scale(1.18); }
+
+.body-background .bg-video video,
+.body-background .bg-video .js-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.2;
 }
-@keyframes smoke-d {
-  from { transform: translate3d(0, 0, 0) scale(0.88); }
-  to { transform: translate3d(14%, -6%, 0) scale(1.22); }
+
+.body-background .bg-video .overlay-1 {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(0, 0, 0, 0.2);
+  background-blend-mode: normal, luminosity;
 }
-@keyframes smoke-e {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(-9%, -7%, 0) scale(1.12); }
+
+/* video-v1 dark mode — match Isak /bg-video */
+.video-v1 .body-background .bg-video {
+  display: block;
+  z-index: 1;
 }
-@keyframes orb-a {
-  from { transform: translate3d(0, 0, 0) rotate(0deg); }
-  to { transform: translate3d(-8%, 12%, 0) rotate(28deg); }
+
+.video-v1.dark-mode .body-background .bg-video video,
+.video-v1.dark-mode .body-background .bg-video .js-bg-video {
+  opacity: 0.2;
 }
-@keyframes orb-b {
-  from { transform: translate3d(0, 0, 0) rotate(0deg); }
-  to { transform: translate3d(10%, -8%, 0) rotate(-22deg); }
+
+.video-v1.dark-mode .body-background .bg-video .overlay-1 {
+  background: rgba(0, 0, 0, 0.2);
 }
-@keyframes orb-c {
-  from { transform: translate3d(0, 0, 0) rotate(0deg); }
-  to { transform: translate3d(-6%, 10%, 0) rotate(18deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .body-background .bg-video video,
+  .body-background .bg-video .js-bg-video {
+    display: none !important;
+  }
+  .body-background .bg-item {
+    display: block;
+  }
 }
 
 /* ---------- Mobile top ---------- */
@@ -245,7 +179,7 @@ p, h1, h2, h3 { margin: 0; }
   width: 56px;
   padding: 14px 8px;
   border-radius: 999px;
-  background: rgba(20, 20, 22, 0.72);
+  background: rgba(18, 20, 27, 0.78);
   border: 1px solid var(--line);
   backdrop-filter: blur(16px);
   display: flex;
@@ -352,7 +286,7 @@ p, h1, h2, h3 { margin: 0; }
   flex-direction: column;
   border-radius: 22px;
   overflow: hidden;
-  background: #0c0c0e;
+  background: var(--bg-2);
   border: 1px solid var(--line);
 }
 
@@ -666,11 +600,12 @@ p, h1, h2, h3 { margin: 0; }
 .intro-author__role { font-size: 13px; color: var(--text-56); }
 
 .intro-title {
-  font-size: clamp(36px, 6vw, 64px);
+  font-size: clamp(30px, 4.6vw, 52px);
   font-weight: 600;
   letter-spacing: -0.04em;
-  line-height: 1.05;
-  margin-bottom: 28px;
+  line-height: 1.12;
+  margin-bottom: 22px;
+  max-width: 18ch;
 }
 
 .intro-title__hl {
@@ -687,12 +622,13 @@ p, h1, h2, h3 { margin: 0; }
   border: 1px solid rgba(0, 222, 81, 0.25);
 }
 
-/* Scribble + rotating badge — centered neon ribbon */
+/* Scribble + rotating badge — full content width like reference */
 .intro-art {
   position: relative;
-  width: min(100%, 760px);
-  height: clamp(240px, 32vw, 340px);
-  margin: 8px auto 36px;
+  width: 100%;
+  max-width: 100%;
+  height: clamp(220px, 30vw, 320px);
+  margin: 4px 0 32px;
   display: grid;
   place-items: center;
 }
@@ -864,7 +800,7 @@ p, h1, h2, h3 { margin: 0; }
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: rgba(16, 16, 18, 0.88);
+  background: rgba(18, 20, 27, 0.88);
   backdrop-filter: blur(10px);
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
   min-height: min(62vh, 520px);
@@ -1186,7 +1122,7 @@ p, h1, h2, h3 { margin: 0; }
   }
   .intro-top { flex-wrap: wrap; }
   .timeline__item { grid-template-columns: 1fr; gap: 6px; padding-left: 12px; }
-  .intro-title { font-size: clamp(32px, 10vw, 44px); }
+  .intro-title { font-size: clamp(28px, 8vw, 40px); max-width: none; }
   .intro-art { height: 170px; margin-bottom: 28px; }
   .spin-badge { width: 118px; height: 118px; }
   .work-card {
@@ -1203,8 +1139,6 @@ p, h1, h2, h3 { margin: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bg-smoke__blob,
-  .bg-smoke__orb,
   .spin-badge__ring,
   .intro-art__glow,
   .profile__dot,
