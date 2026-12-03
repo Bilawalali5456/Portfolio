@@ -869,9 +869,9 @@ body.nav-open {
 /* Services / FAQ */
 .service-list, .faq-list { display: grid; gap: 0; }
 .service-item, .faq {
-  border-top: 1px solid var(--line);
+  border-top: 0;
+  border-bottom: 0;
 }
-.service-item:last-child, .faq:last-child { border-bottom: 1px solid var(--line); }
 
 .service-item summary,
 .faq summary {
@@ -1069,7 +1069,7 @@ body.nav-open {
 .site-foot__bar {
   margin-top: 0;
   padding-top: 20px;
-  border-top: 1px solid var(--line);
+  border-top: 0;
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -1688,7 +1688,7 @@ body:not(.shell) .site-header {
   position: relative;
   z-index: 2;
   padding: 48px 20px 100px;
-  border-top: 1px solid var(--line);
+  border-top: 0;
   max-width: 1100px;
   margin: 0 auto;
 }
@@ -1756,7 +1756,7 @@ body:not(.shell) .site-header {
   background: rgba(18, 20, 27, 0.55);
 }
 .site-footer__bar {
-  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line);
+  margin-top: 28px; padding-top: 18px; border-top: 0;
   display: flex; justify-content: space-between; gap: 12px; color: var(--text-56); font-size: 14px;
 }
 .site-footer__top-link:hover { color: var(--text); }
@@ -1778,7 +1778,7 @@ body:not(.shell) .site-header {
 .case-study__next a {
   display: block;
   padding: 22px 0;
-  border-top: 1px solid var(--line);
+  border-top: 0;
   color: var(--text);
 }
 .case-study__next-label {
