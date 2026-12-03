@@ -38,7 +38,7 @@
     initTechBars();
     initTimeline();
     initActiveNav(lenis);
-    initBgVideo();
+    initProfileRotate();
   });
 
   function initReveals() {
@@ -162,18 +162,30 @@
     });
   }
 
-  function initBgVideo() {
-    var video = document.querySelector(".js-bg-video");
-    if (!video) return;
-    if (prefersReduced || (navigator.connection && navigator.connection.saveData)) {
-      video.removeAttribute("autoplay");
-      video.pause();
-      video.style.display = "none";
+  function initProfileRotate() {
+    var el = document.getElementById("profile-rotate");
+    if (!el) return;
+    var words = ["Bilawal", "Developer", "Builder"];
+    var i = 0;
+    if (prefersReduced) {
+      el.textContent = words[0];
       return;
     }
-    var play = video.play();
-    if (play && typeof play.catch === "function") {
-      play.catch(function () {});
-    }
+    setInterval(function () {
+      i = (i + 1) % words.length;
+      gsap.fromTo(
+        el,
+        { y: 8, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.35,
+          ease: "power2.out",
+          onStart: function () {
+            el.textContent = words[i];
+          },
+        }
+      );
+    }, 2600);
   }
 })();

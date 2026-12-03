@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Bilawal Ali is a freelance web developer in Lahore building React apps, REST APIs, and fast WordPress & Shopify stores for brands worldwide.">
   <meta name="author" content="Bilawal Ali">
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="theme-color" content="#050505">
 
   <title>Bilawal Ali — Freelance React, WordPress & Shopify Developer</title>
   <link rel="canonical" href="https://bilawalali.vercel.app/">
@@ -36,15 +36,15 @@
 <body class="shell dark-mode">
   <a href="#main" class="skip-link">Skip to main content</a>
 
-  <!-- Ambient background -->
+  <!-- Ambient smoke background -->
   <div class="body-background" aria-hidden="true">
-    <div class="bg-glow"></div>
-    <div class="bg-video">
-      <video class="bg-video__el js-bg-video" muted autoplay loop playsinline preload="metadata" poster="assets/projects/kynetix-cover.webp">
-        <source src="assets/projects/kynetix-cover.mp4" type="video/mp4">
-      </video>
-      <div class="bg-video__overlay"></div>
+    <div class="bg-smoke">
+      <span class="bg-smoke__blob bg-smoke__blob--1"></span>
+      <span class="bg-smoke__blob bg-smoke__blob--2"></span>
+      <span class="bg-smoke__blob bg-smoke__blob--3"></span>
+      <span class="bg-smoke__blob bg-smoke__blob--4"></span>
     </div>
+    <div class="bg-noise"></div>
   </div>
 
   <!-- Mobile top bar -->
@@ -92,10 +92,11 @@
 
       <div class="profile__info">
         <p class="profile__avail profile__avail--inline"><span class="profile__dot" aria-hidden="true"></span> Available for Work</p>
-        <h2 class="profile__greet">Hey, I’m <span class="profile__name">Bilawal</span></h2>
+        <h2 class="profile__greet">Hey, I’m <span class="profile__rotate" id="profile-rotate" aria-live="polite">Bilawal</span></h2>
         <p class="profile__bio">I build fast React apps, WordPress sites and Shopify stores for brands that want every visitor to count — based in Lahore, PK.</p>
         <div class="profile__actions">
-          <a class="btn-action" href="#contact"><span>Let’s talk</span><span aria-hidden="true">↗</span></a>
+          <a class="btn-icon" href="#contact" aria-label="Let’s talk"><span aria-hidden="true">↗</span></a>
+          <a class="btn-action" href="#contact"><span>Let’s talk</span></a>
           <a class="btn-ghost" href="assets/resume.pdf" download>Download CV</a>
         </div>
       </div>
@@ -125,6 +126,41 @@
           I’m building <span class="intro-title__hl">websites</span><br>
           <span class="intro-title__hl intro-title__hl--2">&amp; stores</span> that sell
         </h1>
+
+        <div class="intro-art" aria-hidden="true">
+          <svg class="intro-scribble" viewBox="0 0 772 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="scribbleGrad" x1="12" y1="107" x2="752" y2="66" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#1a1a1a"/>
+                <stop offset="0.46" stop-color="#00de51"/>
+                <stop offset="1" stop-color="#1a1a1a"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 104.315C34.6667 116.269 92.8 137.913 144 128.853C208 117.528 317 33.5324 356 27.8698C395 22.2072 502 20 530 79.1463C557.711 137.682 582 217 477 281.743C423.902 314.483 308 281.433 365 188C422 94.5672 544 65.6205 597 81.6645C650 97.7085 732 88.2708 752 64.6767" stroke="url(#scribbleGrad)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <div class="spin-badge">
+            <div class="spin-badge__ring">
+              <svg class="spin-badge__text" viewBox="0 0 200 200" width="200" height="200">
+                <defs>
+                  <path id="spinCircle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/>
+                </defs>
+                <text>
+                  <textPath href="#spinCircle" xlink:href="#spinCircle" startOffset="0%">
+                    BUILDING FAST SITES · SINCE 2022 · REACT · WORDPRESS · SHOPIFY ·
+                  </textPath>
+                </text>
+              </svg>
+            </div>
+            <div class="spin-badge__core">
+              <svg viewBox="0 0 66 77" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="33" cy="38" rx="22" ry="30" stroke="currentColor" stroke-width="1.2" opacity="0.85"/>
+                <ellipse cx="33" cy="38" rx="14" ry="22" stroke="currentColor" stroke-width="1.2" opacity="0.55"/>
+                <ellipse cx="33" cy="38" rx="7" ry="14" stroke="currentColor" stroke-width="1.2" opacity="0.35"/>
+              </svg>
+            </div>
+          </div>
+        </div>
 
         <div class="intro-stats">
           <div class="stat">
